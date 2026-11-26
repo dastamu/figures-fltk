@@ -19,6 +19,7 @@ class Canvas : public Fl_Widget {
     };
 
     int shape = 0;
+    int cnt = 0;
     Fl_Color color = FL_RED;
 
     static void timer_cb(void* data) {
@@ -83,12 +84,19 @@ protected:
         auto t1 = std::chrono::steady_clock::now();   // stop time stamp
         double ms = std::chrono::duration<double, std::milli>(t1 - t0).count();
 
-        // --- draw time---
+        // --- draw time ---
         char buf[32];
         std::snprintf(buf, sizeof(buf), "%.3f ms", ms);
         fl_color(FL_DARK_GREEN);
-        fl_font(FL_COURIER, 12);
+        fl_font(FL_COURIER, 16);
         fl_draw(buf, x() + 5, y() + 5, w() - 10, 20, FL_ALIGN_RIGHT | FL_ALIGN_TOP | FL_ALIGN_INSIDE);
+
+        // --- counter ---
+        cnt++;
+        std::snprintf(buf, sizeof(buf), "%d psc.", cnt);
+        fl_color(FL_DARK_GREEN);
+        fl_font(FL_COURIER, 16);
+        fl_draw(buf, x() + 5, y() + 5, 10, 20, FL_ALIGN_LEFT | FL_ALIGN_TOP | FL_ALIGN_INSIDE);
     }
 };
 
