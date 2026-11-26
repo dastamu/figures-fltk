@@ -15,7 +15,7 @@ class Canvas : public Fl_Widget {
 
     static constexpr const char* NAMES[SHAPE_COUNT] = {
         //"Koło", "Kwadrat", "Trójkąt", "Pięciokąt", "Sześciokąt"
-        "Triangle","Square","Pentagon","Hexagon","Heptagon","Octagon","Nonagon","Decagon","Circle"
+        "Triangle (3)","Square (4)","Pentagon (5)","Hexagon (6)","Heptagon (7)","Octagon (8)","Nonagon (9)","Decagon (10)","Circle (infinity)" //∞
     };
 
     int shape = 0;
@@ -52,7 +52,8 @@ protected:
     void draw() override {
         auto t0 = std::chrono::steady_clock::now();   // start time stamp
 
-        fl_color(FL_BLACK);
+        //fl_color(FL_BLACK);
+        fl_color(fl_rgb_color(30, 36, 30));
         fl_rectf(x(), y(), w(), h());
 
         int cx = x() + w() / 2;
