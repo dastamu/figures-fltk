@@ -10,12 +10,12 @@
 #include <ctime>
 
 class Canvas : public Fl_Widget {
-    static constexpr int    SHAPE_COUNT = 9;
+    static constexpr int    SHAPE_COUNT = 11;
     static constexpr double PI = 3.14159265358979323846;
 
     static constexpr const char* NAMES[SHAPE_COUNT] = {
         //"Koło", "Kwadrat", "Trójkąt", "Pięciokąt", "Sześciokąt"
-        "Triangle (3)","Square (4)","Pentagon (5)","Hexagon (6)","Heptagon (7)","Octagon (8)","Nonagon (9)","Decagon (10)","Circle (infinity)" //∞
+        "Triangle (3)","Square (4)","Pentagon (5)","Hexagon (6)","Heptagon (7)","Octagon (8)","Nonagon (9)","Decagon (10)","11-gon (11)","12-gon (12)","Circle (infinity)" //∞
     };
 
     int shape = 0;
@@ -74,6 +74,8 @@ protected:
         case 5: draw_regular_polygon(8, cx, cy, r);            break;
         case 6: draw_regular_polygon(9, cx, cy, r);            break;
         case 7: draw_regular_polygon(10, cx, cy, r);           break;
+        case 8: draw_regular_polygon(11, cx, cy, r);           break;
+        case 9: draw_regular_polygon(12, cx, cy, r);           break;
         }
 
         // --- draw signature under the figure ---
